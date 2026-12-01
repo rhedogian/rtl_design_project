@@ -29,11 +29,7 @@ set_clock_uncertainty 20 [get_clocks clk]
 set_load_unit -femtofarads
 set nonclock_inputs [remove_from_collection [all_inputs] [get_ports clk]]
 set output_ports [all_outputs]
-# Experiment: interpret the literal slide 11.32 values in the default SDC time unit.
-set_input_delay  -clock [get_clocks clk] -max 0.6 $nonclock_inputs
-set_input_delay  -clock [get_clocks clk] -min 0.3 $nonclock_inputs
-set_output_delay -clock [get_clocks clk] -max 0.6 $output_ports
-set_output_delay -clock [get_clocks clk] -min 0.3 $output_ports
+# External input arrival times and output required times are unspecified.
 set_load 1000 $output_ports
 
 # N16 D2 flop and Q pin observed in the previous mapped setup report.
@@ -56,13 +52,6 @@ write_sdf > $out/Project_Top.sdf
 report_area > $rpt/hierarchy.area
 report_timing -max_paths 20 -nworst 2 > $rpt/Project_Top.setup
 report_timing -early -max_paths 20 > $rpt/Project_Top.hold
-
-# Query ports again after mapping; retain full detail for external delay terms.
-set inputs_mapped [remove_from_collection [all_inputs] [get_ports clk]]
-report_timing -from $inputs_mapped -max_paths 3 > $rpt/inputs.setup
-report_timing -early -from $inputs_mapped -max_paths 3 > $rpt/inputs.hold
-report_timing -to [all_outputs] -max_paths 3 > $rpt/outputs.setup
-report_timing -early -to [all_outputs] -max_paths 3 > $rpt/outputs.hold
 
 # Each block receives the entire worst setup path ending at one of its
 # registers, including launch clock-to-Q and cross-boundary logic.
