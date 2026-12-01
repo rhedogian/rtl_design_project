@@ -1,17 +1,11 @@
-
+# Baseline ECEM216A synthesis. Run from the directory containing Project_Top.v.
+# genus -files Project_Top_genus.tcl
 set DESIGN_NAME Project_Top
 set LIB_PATH /w/apps4/Synopsys/TSMC/CAD_TSMC-16-ADFP-FFC_Muse/Executable_Package/Collaterals/IP/stdcell/N16ADFP_StdCell/NLDM
 set_db init_lib_search_path $LIB_PATH
 
-# For the final baseline, set this environment variable to the full path
-# of the course-approved nominal 0.8 V Liberty file before starting Genus.
-if {[info exists ::env(M216A_BASELINE_LIB)]} {
-    set libs [list $::env(M216A_BASELINE_LIB)]
-} else {
-    set libs [list $LIB_PATH/N16ADFP_StdCellss0p72v125c.lib \
-                   $LIB_PATH/N16ADFP_StdCellff0p88vm40c.lib]
-    puts "Preliminary run using the original adder libraries (0.72/0.88 V)."
-}
+set libs [list $LIB_PATH/N16ADFP_StdCellss0p72v125c.lib \
+               $LIB_PATH/N16ADFP_StdCellff0p88vm40c.lib]
 set_db library $libs
 puts "Library files: $libs"
 
