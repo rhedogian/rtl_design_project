@@ -23,6 +23,7 @@ foreach module $sources {
 elaborate Project_Top
 current_design Project_Top
 check_design -unresolved
+set_time_unit -picoseconds
 create_clock -name clk -period 600 [get_ports clk]
 set_clock_uncertainty 20 [get_clocks clk]
 # Slide 11.30 output load is interpreted as 1 pF (1000 fF).
