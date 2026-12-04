@@ -1,0 +1,10 @@
+run -all
+# PASS directed ALU and adder responses
+# PASS register reset values, writes, overwrite and retention
+# COVERAGE opcode_mask=ff occupancy_mask=f full_push_pop=395 stalls=4730
+# COVERAGE read/write wraps=138/139 back_to_back=18 same/different=208/209
+# COVERAGE ten_cycle_wakes=416 reset_waking=1 reset_executing=1
+# REGRESSION PASS accepted=420 completed=415 reset_canceled=5
+# ** Note: $finish    : /w/home.27/home/dshehayeb/ee216a/Projecttest/Project_tb.v(345)
+#    Time: 3330 ns  Iteration: 1  Instance: /Project_tb
+# Break in Module Project_tb at /w/home.27/home/dshehayeb/ee216a/Projecttest/Project_tb.v line 345

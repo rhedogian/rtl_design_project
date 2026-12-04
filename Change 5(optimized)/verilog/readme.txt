@@ -1,0 +1,1 @@
+running Project_Top_genus.tcl will output all synthesis reports for power, area, and timing across the different blocks.
